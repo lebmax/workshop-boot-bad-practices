@@ -136,12 +136,6 @@ curl \
 
 ### JPA и Hibernate
 
-Запустите модуль из корня проекта.
-
-```powershell
-.\gradlew.bat :bad-practices-examples:bootRun
-```
-
 SQL Hibernate выводится в лог на уровне `DEBUG`. В H2 шесть заказов с ID от 1 до 6.
 Заказы 2 и 4 оплачены. Число позиций по порядку — 2, 1, 3, 0, 1 и 2.
 
