@@ -145,6 +145,7 @@ SQL Hibernate выводится в лог на уровне `DEBUG`. В H2 ше
 
 ```bash
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one"
+
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
 ```
 
@@ -156,6 +157,7 @@ curl "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
 
 ```bash
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/find-all"
+
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
 ```
 
@@ -168,6 +170,7 @@ curl "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
 
 ```bash
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination"
+
 curl "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination/page-ids"
 ```
 
@@ -180,6 +183,7 @@ Hibernate загружает строки без SQL-ограничения и �
 
 ```bash
 curl -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update"
+
 curl -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update/refresh"
 ```
 
