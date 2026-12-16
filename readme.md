@@ -134,6 +134,66 @@ curl \
 сетевыми ограничениями и аутентификацией.
 
 
+### JPA и Hibernate
+
+Запустите модуль из корня проекта.
+
+```powershell
+.\gradlew.bat :bad-practices-examples:bootRun
+```
+
+SQL Hibernate выводится в лог на уровне `DEBUG`. В H2 шесть заказов с ID от 1 до 6.
+Заказы 2 и 4 оплачены. Число позиций по порядку — 2, 1, 3, 0, 1 и 2.
+
+#### N+1 при чтении позиций заказов
+
+```powershell
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one"
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
+```
+
+Первый запрос читает заказы и отдельно загружает позиции каждого заказа.
+В логе будет 7 `SELECT`. Вариант с `fetch join` загружает заказы и позиции
+одним `SELECT`.
+
+#### Фильтрация и ограничение после `findAll`
+
+```powershell
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/find-all"
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
+```
+
+Первый вариант читает все 6 заказов и выбирает в Java первые два неоплаченных,
+с ID 1 и 3. Второй передаёт условие и ограничение в SQL через `WHERE` и
+`FETCH FIRST`. Оба выполняют один `SELECT`, но Hibernate загружает 6 сущностей
+в первом случае и 2 во втором.
+
+#### Пагинация с `fetch join` коллекции
+
+```powershell
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination"
+curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination/page-ids"
+```
+
+Оба варианта возвращают вторую страницу по два заказа, с ID 3 и 4. В первом
+Hibernate загружает строки без SQL-ограничения и применяет пагинацию в памяти.
+В логе появляется предупреждение `HHH90003004`. Во втором первый `SELECT`
+получает ID страницы, второй загружает связи только для этих ID.
+
+#### Массовый `UPDATE` и состояние сущности
+
+```powershell
+curl.exe -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update"
+curl.exe -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update/refresh"
+```
+
+Массовый `UPDATE` отмечает заказ 1 оплаченным. Повторный `findById` возвращает
+управляемую сущность со старым значением, а скалярный запрос читает новое
+значение из БД. В ответе `orderId` равен 1, `paidInEntity` равен `false`,
+`paidInDatabase` равен `true`. После `refresh` оба значения равны `true`.
+Обе демонстрации откатывают транзакцию после чтения результата, поэтому
+повторные запросы начинают с исходных данных.
+
 ## rate-limiter-starter (Практика, часть 2)
 
 Наш собственный **стартер** для ограничения числа запросов (rate-limit).  

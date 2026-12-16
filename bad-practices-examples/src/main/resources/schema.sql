@@ -17,3 +17,28 @@ CREATE TABLE IF NOT EXISTS lost_update_counter (
 );
 
 MERGE INTO lost_update_counter (id, counter_value) KEY (id) VALUES (1, 0);
+
+CREATE TABLE IF NOT EXISTS demo_orders (
+    id BIGINT PRIMARY KEY,
+    paid BOOLEAN NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS demo_order_items (
+    id BIGINT PRIMARY KEY,
+    order_id BIGINT NOT NULL REFERENCES demo_orders (id),
+    product_name VARCHAR(80) NOT NULL
+);
+
+MERGE INTO demo_orders (id, paid) KEY (id) VALUES
+    (1, FALSE), (2, TRUE), (3, FALSE), (4, TRUE), (5, FALSE), (6, FALSE);
+
+MERGE INTO demo_order_items (id, order_id, product_name) KEY (id) VALUES
+    (1, 1, 'Keyboard'),
+    (2, 1, 'Mouse'),
+    (3, 2, 'Monitor'),
+    (4, 3, 'Cable'),
+    (5, 3, 'Dock'),
+    (6, 3, 'Adapter'),
+    (7, 5, 'Headset'),
+    (8, 6, 'Webcam'),
+    (9, 6, 'Stand');
