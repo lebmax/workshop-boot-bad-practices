@@ -69,8 +69,7 @@ wait
 ### Self-invocation обходит `@Transactional`
 
 ```bash
-curl -X POST \
-  "http://127.0.0.1:8081/api/bad-practices/transactions/self-invocation?marker=lesson-1"
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/transactions/self-invocation?marker=lesson-1"
 ```
 
 `SelfInvocationTransactionService` вызывает аннотированный метод через `this`.
@@ -84,8 +83,7 @@ auto-commit и остаётся в БД после `RuntimeException`. Поле 
 ### Перехваченное исключение приводит к commit
 
 ```bash
-curl -X POST \
-  "http://127.0.0.1:8081/api/bad-practices/transactions/swallowed-exception?marker=lesson-2"
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/transactions/swallowed-exception?marker=lesson-2"
 ```
 
 `SwallowedExceptionTransactionService` ловит `RuntimeException` внутри
@@ -98,8 +96,7 @@ interceptor метод завершился успешно, поэтому ст�
 ### Потерянное обновление
 
 ```bash
-curl -X POST \
-  "http://127.0.0.1:8081/api/bad-practices/concurrency/lost-update?parallelRequests=4"
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/concurrency/lost-update?parallelRequests=4"
 ```
 
 Четыре транзакции одновременно читают значение `0`, затем каждая записывает `1`.
@@ -111,11 +108,9 @@ curl -X POST \
 ### Ошибка в `@Async void` не возвращается клиенту
 
 ```bash
-curl -X POST \
-  "http://127.0.0.1:8081/api/bad-practices/async/fire-and-forget?marker=lesson-4"
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/async/fire-and-forget?marker=lesson-4"
 
-curl \
-  "http://127.0.0.1:8081/api/bad-practices/async/fire-and-forget/lesson-4"
+curl "http://127.0.0.1:8081/api/bad-practices/async/fire-and-forget/lesson-4"
 ```
 
 Первый запрос получает `202 Accepted`, после чего фоновый метод падает. Исключение
@@ -129,11 +124,9 @@ curl \
 Профиль выключен по умолчанию. Запустите его явно:
 
 ```bash
-SPRING_PROFILES_ACTIVE=insecure-actuator \
-  ./gradlew :bad-practices-examples:bootRun
+SPRING_PROFILES_ACTIVE=insecure-actuator ./gradlew :bad-practices-examples:bootRun
 
-curl \
-  "http://127.0.0.1:8081/actuator/env/workshop.insecure-actuator-demo.visible-value"
+curl "http://127.0.0.1:8081/actuator/env/workshop.insecure-actuator-demo.visible-value"
 ```
 
 Профиль публикует все Actuator endpoints без аутентификации и отключает сокрытие
@@ -150,9 +143,9 @@ SQL Hibernate выводится в лог на уровне `DEBUG`. В H2 ше
 
 #### N+1 при чтении позиций заказов
 
-```powershell
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one"
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
+```bash
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one"
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
 ```
 
 Первый запрос читает заказы и отдельно загружает позиции каждого заказа.
@@ -161,9 +154,9 @@ curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/n-plus-one/fetch-join"
 
 #### Фильтрация и ограничение после `findAll`
 
-```powershell
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/find-all"
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
+```bash
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/find-all"
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
 ```
 
 Первый вариант читает все 6 заказов и выбирает в Java первые два неоплаченных,
@@ -173,9 +166,9 @@ curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/find-all/database-filter"
 
 #### Пагинация с `fetch join` коллекции
 
-```powershell
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination"
-curl.exe "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination/page-ids"
+```bash
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination"
+curl "http://127.0.0.1:8081/api/bad-practices/jpa/fetch-join-pagination/page-ids"
 ```
 
 Оба варианта возвращают вторую страницу по два заказа, с ID 3 и 4. В первом
@@ -185,9 +178,9 @@ Hibernate загружает строки без SQL-ограничения и �
 
 #### Массовый `UPDATE` и состояние сущности
 
-```powershell
-curl.exe -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update"
-curl.exe -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update/refresh"
+```bash
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update"
+curl -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update/refresh"
 ```
 
 Массовый `UPDATE` отмечает заказ 1 оплаченным. Повторный `findById` возвращает
