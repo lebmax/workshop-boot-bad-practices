@@ -6,6 +6,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+//import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Configuration;
 import ru.yandex.workshop.ratelimiter.core.RateLimiter;
 import ru.yandex.workshop.ratelimiter.core.RateLimiterAspect;
 import ru.yandex.workshop.ratelimiter.core.RateLimiterInMemoryImpl;
@@ -18,6 +20,7 @@ import ru.yandex.workshop.ratelimiter.core.RateLimiterInMemoryImpl;
         havingValue = "true",
         matchIfMissing = true
 )
+//@Configuration
 public class RateLimiterAutoConfiguration {
 
     @Bean
@@ -30,5 +33,10 @@ public class RateLimiterAutoConfiguration {
     public RateLimiter rateLimiter(RateLimiterProperties rateLimiterProperties) {
         return new RateLimiterInMemoryImpl(rateLimiterProperties);
     }
+
+//    @Bean
+//    public RateLimiter rateLimiter() {
+//        return new RateLimiterInMemoryImpl();
+//    }
 
 }
