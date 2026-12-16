@@ -24,6 +24,15 @@
 1. ...
 2. ...
 
+## rate-limiter-starter (Практика, часть 2)
+
+Наш собственный **стартер** для ограничения числа запросов (rate-limit).  
+Подключается в модуль приложения [workshop-app](workshop-app).  
+При подключении стартера, можно помечать методы аннотацией [@RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/annotation/RateLimited.java).
+Тем самым создадутся прокси для реализации АОП, вокруг которых будет срабатывать [RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/core/RateLimiterInMemoryImpl.java)  
+Попробуйте сделать несколько запросов подряд и убедиться что рейт-лимитер не срабатывает.  
+Необходимо разобраться в причинах (подсказка — конфигурации стартера и пропертей) и поправить стартер так, чтобы он работал
+
 ## bad-practices-examples (Дополнительные демонстрации)
 
 Отдельное Spring Boot-приложение с H2 и Actuator. Запускается на порту `8081`
@@ -187,12 +196,3 @@ curl.exe -X POST "http://127.0.0.1:8081/api/bad-practices/jpa/bulk-update/refres
 `paidInDatabase` равен `true`. После `refresh` оба значения равны `true`.
 Обе демонстрации откатывают транзакцию после чтения результата, поэтому
 повторные запросы начинают с исходных данных.
-
-## rate-limiter-starter (Практика, часть 2)
-
-Наш собственный **стартер** для ограничения числа запросов (rate-limit).  
-Подключается в модуль приложения [workshop-app](workshop-app).  
-При подключении стартера, можно помечать методы аннотацией [@RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/annotation/RateLimited.java).
-Тем самым создадутся прокси для реализации АОП, вокруг которых будет срабатывать [RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/core/RateLimiterInMemoryImpl.java)  
-Попробуйте сделать несколько запросов подряд и убедиться что рейт-лимитер не срабатывает.  
-Необходимо разобраться в причинах (подсказка — конфигурации стартера и пропертей) и поправить стартер так, чтобы он работал
