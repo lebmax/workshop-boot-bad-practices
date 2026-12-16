@@ -10,16 +10,16 @@
 # Структура
 Проект состоит из трёх модулей:
 
-* [workshop-app](workshop-app) — само приложение с REST-сервисом и UI-страницей
-* [rate-limiter-starter](rate-limiter-starter) — наш стартер, который используется в приложении и каких-то других наших проектах
-* [bad-practices-examples](bad-practices-examples) — изолированные запускаемые примеры ошибок в Spring Boot
+* workshop-app — само приложение с REST-сервисом и UI-страницей
+* rate-limiter-starter — наш стартер, который используется в приложении и каких-то других наших проектах
+* bad-practices-examples — изолированные запускаемые примеры ошибок в Spring Boot
 
 ## workshop-app (Практика, часть 1)
 
 Модуль самого приложения с эндпойнтом для предоставления информации о запрошенном имени.  
 Для тестирования можно воспользоваться графическим интерфейсом [localhost:8080](http://127.0.0.1:8080) либо вызывать `api/names/{name}/info` самостоятельно.  
 Попробуйте найти максимальное количество отклонений от Best Practices в данном модуле.  
-Используемый в проекте [rate-limiter-starter](rate-limiter-starter) пока не рассматривать  
+Используемый в проекте rate-limiter-starter пока не рассматривать  
 Для удобства найденные отклонения можно перечислить прямо здесь:
 1. ...
 2. ...
@@ -27,7 +27,7 @@
 ## rate-limiter-starter (Практика, часть 2)
 
 Наш собственный **стартер** для ограничения числа запросов (rate-limit).  
-Подключается в модуль приложения [workshop-app](workshop-app).  
+Подключается в модуль приложения workshop-app.  
 При подключении стартера, можно помечать методы аннотацией [@RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/annotation/RateLimited.java).
 Тем самым создадутся прокси для реализации АОП, вокруг которых будет срабатывать [RateLimiter](rate-limiter-starter/src/main/java/ru/yandex/workshop/ratelimiter/core/RateLimiterInMemoryImpl.java)  
 Попробуйте сделать несколько запросов подряд и убедиться что рейт-лимитер не срабатывает.  
